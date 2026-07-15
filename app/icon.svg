@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Rounded dark background matching the portfolio theme #080605 -->
+  <rect width="32" height="32" rx="8" fill="#080605" stroke="#9b3b2c" stroke-width="1.5" />
+  
+  <!-- Elegant Serif letter 'S' in the center -->
+  <text 
+    x="14.5" 
+    y="22" 
+    text-anchor="middle" 
+    fill="#faf6ee" 
+    font-family="'Playfair Display', 'Lora', 'Georgia', serif" 
+    font-size="18" 
+    font-weight="bold"
+  >S</text>
+  
+  <!-- Rust colored sparkle star ✦ -->
+  <path d="M 24 3.5 Q 24 8 28.5 8 Q 24 8 24 12.5 Q 24 8 19.5 8 Q 24 8 24 3.5 Z" fill="#9b3b2c" />
+</svg>
