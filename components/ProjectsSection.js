@@ -17,6 +17,19 @@ const PROJECTS_DATA = [
   },
   {
     index: "2",
+    title: "LAKSHMI SAREE SANSAR",
+    sector: "Fashion / Retail Showroom",
+    type: "Solo Full Stack Development",
+    stack: "Next.js, MongoDB, Mongoose",
+    description: "An ethnic & bridal showroom web platform built independently end-to-end (frontend and backend), where visitors explore trending collections, top sellers, and categorized attire—from party wear to bridal lehengas, sarees, suits, and poshaks.",
+    link: "https://lakshmisareesansar.com/",
+    image: "/image/lakshmi_saree_sansar.png",
+    bg: "#321614", // Deep Maroon Espresso
+    numColor: "text-white/10",
+    label: "CASE 02",
+  },
+  {
+    index: "3",
     title: "AJAY GENERATORS",
     sector: "Industrial / E-Commerce",
     type: "Full Stack Development",
@@ -26,10 +39,10 @@ const PROJECTS_DATA = [
     image: "/image/ajay_generators.png",
     bg: "#0d0d0d", // Black
     numColor: "text-[#8a654c]",
-    label: "CASE 02",
+    label: "CASE 03",
   },
   {
-    index: "3",
+    index: "4",
     title: "MEDICORE PORTAL",
     sector: "Healthcare / Portal",
     type: "Full Stack Development",
@@ -39,10 +52,10 @@ const PROJECTS_DATA = [
     image: "/image/medicore.png",
     bg: "#1c2815", // Dark Olive Green
     numColor: "text-[#8a654c]",
-    label: "CASE 03",
+    label: "CASE 04",
   },
   {
-    index: "4",
+    index: "5",
     title: "EVENT HUB",
     sector: "Lifestyle / Ticketing",
     type: "Web Application",
@@ -52,10 +65,10 @@ const PROJECTS_DATA = [
     image: "/image/eventhub.png",
     bg: "#241430", // Purple
     numColor: "text-white/10",
-    label: "CASE 04",
+    label: "CASE 05",
   },
   {
-    index: "5",
+    index: "6",
     title: "CAR RACING GAME",
     sector: "Gaming / Entertainment",
     type: "Frontend Web Game",
@@ -65,10 +78,10 @@ const PROJECTS_DATA = [
     image: "/image/carracing.png",
     bg: "#0f172a", // Deep Blue/Slate
     numColor: "text-white/10",
-    label: "CASE 05",
+    label: "CASE 06",
   },
   {
-    index: "6",
+    index: "7",
     title: "HRSPHERE",
     sector: "SaaS / Administration",
     type: "Full Stack SaaS Platform",
@@ -78,27 +91,30 @@ const PROJECTS_DATA = [
     image: "/image/hrms.png",
     bg: "#1e293b", // Slate Gray
     numColor: "text-white/10",
-    label: "CASE 06",
+    label: "CASE 07",
   }
 ];
+
+const TOTAL_PROJECTS = PROJECTS_DATA.length;
+const ANGLE_STEP = 360 / TOTAL_PROJECTS;
 
 export default function ProjectsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [rotation, setRotation] = useState(0);
-  const [dimensions, setDimensions] = useState({ radius: 300, cardWidth: 200, cardHeight: 280, centerSize: 135 });
+  const [dimensions, setDimensions] = useState({ radius: 340, cardWidth: 200, cardHeight: 280, centerSize: 135 });
   const isDragging = useRef(false);
   const startX = useRef(0);
   const currentRotation = useRef(0);
 
-  // Responsive adjustments for the 3D space dimensions (6-card Hexagon layout)
+  // Responsive adjustments for the 3D space dimensions (dynamic polygon layout)
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 640) { // mobile
-        setDimensions({ radius: 155, cardWidth: 120, cardHeight: 170, centerSize: 80 });
+        setDimensions({ radius: 175, cardWidth: 120, cardHeight: 170, centerSize: 80 });
       } else if (window.innerWidth < 1024) { // tablet
-        setDimensions({ radius: 220, cardWidth: 160, cardHeight: 220, centerSize: 105 });
+        setDimensions({ radius: 245, cardWidth: 160, cardHeight: 220, centerSize: 105 });
       } else { // desktop
-        setDimensions({ radius: 300, cardWidth: 200, cardHeight: 280, centerSize: 135 });
+        setDimensions({ radius: 340, cardWidth: 200, cardHeight: 280, centerSize: 135 });
       }
     };
     handleResize();
@@ -106,10 +122,10 @@ export default function ProjectsSection() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Sync rotation state with activeIndex when not dragging (60 degrees step)
+  // Sync rotation state with activeIndex when not dragging
   useEffect(() => {
-    setRotation(-activeIndex * 60);
-    currentRotation.current = -activeIndex * 60;
+    setRotation(-activeIndex * ANGLE_STEP);
+    currentRotation.current = -activeIndex * ANGLE_STEP;
   }, [activeIndex]);
 
   // Drag handlers for mouse & touch
@@ -132,21 +148,21 @@ export default function ProjectsSection() {
     if (!isDragging.current) return;
     isDragging.current = false;
     
-    // Snap to nearest 60deg slot (6 cards)
-    const nearestIndex = Math.round(-rotation / 60);
-    const snappedIndex = ((nearestIndex % 6) + 6) % 6;
+    // Snap to nearest slot
+    const nearestIndex = Math.round(-rotation / ANGLE_STEP);
+    const snappedIndex = ((nearestIndex % TOTAL_PROJECTS) + TOTAL_PROJECTS) % TOTAL_PROJECTS;
     
     setActiveIndex(snappedIndex);
-    setRotation(-snappedIndex * 60);
-    currentRotation.current = -snappedIndex * 60;
+    setRotation(-snappedIndex * ANGLE_STEP);
+    currentRotation.current = -snappedIndex * ANGLE_STEP;
   };
 
   const nextProject = () => {
-    setActiveIndex((prev) => (prev + 1) % 6);
+    setActiveIndex((prev) => (prev + 1) % TOTAL_PROJECTS);
   };
 
   const prevProject = () => {
-    setActiveIndex((prev) => (prev - 1 + 6) % 6);
+    setActiveIndex((prev) => (prev - 1 + TOTAL_PROJECTS) % TOTAL_PROJECTS);
   };
 
   const handleCardClick = (idx, e) => {
@@ -181,7 +197,7 @@ export default function ProjectsSection() {
         </a>
       </div>
 
-      {/* ── 3D CYLINDER CAROUSEL SECTION (Hexagonal Setup) ── */}
+      {/* ── 3D CYLINDER CAROUSEL SECTION ── */}
       <div className="w-full max-w-[950px] flex flex-col items-center select-none py-6 sm:py-12">
         
         {/* Perspective viewport wrapper */}
@@ -229,9 +245,9 @@ export default function ProjectsSection() {
               />
             </div>
 
-            {/* Revolving project cards (6 cards at 0, 60, 120, 180, 240, 300 degrees) */}
+            {/* Revolving project cards */}
             {PROJECTS_DATA.map((proj, idx) => {
-              const theta = idx * 60;
+              const theta = idx * ANGLE_STEP;
               const isActive = idx === activeIndex;
               
               return (
@@ -245,7 +261,7 @@ export default function ProjectsSection() {
                     backgroundColor: proj.bg,
                     borderColor: isActive ? "rgba(255,255,255,0.4)" : "rgba(255,255,255,0.08)",
                     borderRadius: "6px",
-                    // GPU 3D Cylinder Positioning (Hexagon structure)
+                    // GPU 3D Cylinder Positioning
                     transform: `translate(-50%, -50%) rotateY(${theta}deg) translateZ(${dimensions.radius}px)`,
                     backfaceVisibility: "visible",
                     cursor: "pointer",
@@ -299,7 +315,7 @@ export default function ProjectsSection() {
             ←
           </button>
           <span className="font-elite text-xs tracking-widest text-white/50">
-            {activeIndex + 1} / 6
+            {activeIndex + 1} / {TOTAL_PROJECTS}
           </span>
           <button 
             onClick={nextProject}

@@ -39,7 +39,7 @@ export default function Hero() {
               )
             },
             { 
-              href: "mailto:shrutikesarwani1806@gmail.com", 
+              href: "mailto:khushi1806kesharwani@gmail.com", 
               label: "Email",
               icon: (
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4">
@@ -92,6 +92,19 @@ export default function Hero() {
             <a
               href="/resume.pdf"
               target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 border border-white/20 hover:border-white/40 px-6 py-4 text-[10px] font-elite uppercase tracking-[0.2em] text-white/80 font-bold transition-all hover:scale-[1.02]"
+              style={{ borderRadius: "2px" }}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} className="w-3.5 h-3.5">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              View Resume
+            </a>
+            <a
+              href="/resume.pdf"
+              download="Shruti_Kesharwani_Resume.pdf"
               className="inline-flex items-center gap-2 border border-white/20 hover:border-white/40 px-6 py-4 text-[10px] font-elite uppercase tracking-[0.2em] text-white/80 font-bold transition-all hover:scale-[1.02]"
               style={{ borderRadius: "2px" }}
             >
